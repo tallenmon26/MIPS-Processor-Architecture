@@ -8,6 +8,13 @@ This project implements a classic 5-stage MIPS pipeline (Instruction Fetch, Inst
 
 To validate the processor's performance and accuracy, it executes a **Variable Block Size Motion Estimation (VBSME)** algorithm written in native MIPS assembly (`vbsme_final.s`), which calculates the optimal frame window offsets for video compression.
 
+## Contributions
+This architecture was developed collaboratively by a team of three computer engineering students. As a core architect on this team, my specific engineering contributions included:
+**System Integration (Top-Level RTL):** Engineered the top-level Verilog modules (`Top_Level_tb.v`, `Modified_Top_Level.v`), instantiating and wiring all sub-modules to form the complete 5-stage datapath.
+* **Pipeline Architecture:** Designed and implemented the main `RegisterFile.v` along with all the inter-stage pipeline registers (`IF_ID`, `ID_EX`, `EX_MEM`, `MEM_WB`) to ensure cycle-accurate data and control signal propagation.
+* **Memory Modules:** Developed the `InstructionMemory.v` module, establishing the architecture for instruction fetching and hex-file memory initialization.
+* **DSP Benchmarking (VBSME):** Wrote the Variable Block Size Motion Estimation (`vbsme_final.s`) algorithm in native MIPS assembly to rigorously benchmark the processor's branch logic, spatial calculation accuracy, and memory throughput.
+
 ## Hardware Architecture & Subsystems
 The processor is constructed from modular Verilog components, allowing for strict timing control and clear signal routing:
 * **Pipeline Registers:** Dedicated boundary registers (`IF_ID`, `ID_EX`, `EX_MEM`, `MEM_WB`) to isolate stage logic and propagate control signals.
